@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Vagas Auto</title>
+  <meta property="og:title" content="Vagas Auto">
+  <meta property="og:image" content="/og.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="/static/app.css?v=4" />
+</head>
+<body class="login-body">
+  <main class="login-card">
+    <p class="eyebrow">uso pessoal</p>
+    <h1>Vagas Auto</h1>
+    <p class="lede">Digite a senha para ver o currículo, as preferências e as vagas.</p>
+    <form method="post" action="/login" class="login-form">
+      <label>Senha
+        <input type="password" name="password" autocomplete="current-password" required />
+      </label>
+      <button type="submit" class="primary">Entrar</button>
+      <!--ERROR-->
+    </form>
+  </main>
+</body>
+</html>

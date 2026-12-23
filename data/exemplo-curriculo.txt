@@ -1,0 +1,22 @@
+Thiago Silva
+Desenvolvedor full stack
+São Paulo, SP
+E-mail: thiago@email.com
+
+Resumo
+Desenvolvedor com experiência em Python, JavaScript, APIs e bancos SQL. Busco vaga de desenvolvedor pleno, remoto ou híbrido.
+
+Experiência
+Desenvolvedor Pleno — Empresa XYZ (2022–2026)
+- Desenvolvimento de APIs em Python e FastAPI
+- Front-end em JavaScript
+- Integração com PostgreSQL e Docker
+
+Estágio em desenvolvimento — Empresa ABC (2021–2022)
+- Manutenção de sistemas web
+
+Formação
+Bacharelado em Ciência da Computação
+
+Competências
+Python, FastAPI, JavaScript, SQL, Git, Docker, APIs REST
