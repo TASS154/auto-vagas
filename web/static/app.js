@@ -64,18 +64,18 @@ function renderProfile(profile) {
   els.profileBox.hidden = false;
   els.profileBox.innerHTML = `
     <strong>${escapeHtml(p.name || "Perfil")}</strong>
-    <div>${escapeHtml(p.headline || "")} · ${escapeHtml(p.location || "")} · ${escapeHtml(p.seniority || "")}</div>
+    <div>${escapeHtml(p.headline || "")} · ${escapeHtml(p.location || "")}</div>
     <div class="muted">${escapeHtml((p.search_queries || []).join(" · "))}</div>
   `;
 }
 
 function fillPreferences(prefs) {
   if (!prefs) return;
+  document.getElementById("prefJobType").value = prefs.job_type || "";
   document.getElementById("prefLocation").value = prefs.location || "";
   document.getElementById("prefStart").value = prefs.start_time || "09:00";
   document.getElementById("prefEnd").value = prefs.end_time || "18:00";
   document.getElementById("prefHours").value = prefs.hours_per_day || 8;
-  document.getElementById("prefSeniority").value = prefs.seniority || "";
   document.getElementById("prefSalary").value = prefs.min_salary || "";
   document.getElementById("prefInclude").value = prefs.include_keywords || "";
   document.getElementById("prefExclude").value = prefs.exclude_keywords || "";
@@ -94,7 +94,7 @@ function readPreferences() {
     start_time: document.getElementById("prefStart").value,
     end_time: document.getElementById("prefEnd").value,
     hours_per_day: Number(document.getElementById("prefHours").value || 0) || null,
-    seniority: document.getElementById("prefSeniority").value,
+    job_type: document.getElementById("prefJobType").value,
     min_salary: document.getElementById("prefSalary").value ? Number(document.getElementById("prefSalary").value) : null,
     include_keywords: document.getElementById("prefInclude").value,
     exclude_keywords: document.getElementById("prefExclude").value,

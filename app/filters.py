@@ -62,10 +62,6 @@ def _matches(job: dict[str, Any], prefs: dict[str, Any]) -> bool:
     if location and workplace != "remoto" and not _location_ok(job, location):
         return False
 
-    if prefs.get("seniority") and job.get("seniority") and job["seniority"] != prefs["seniority"]:
-        if not (prefs["seniority"] == "junior" and job["seniority"] in {"junior", "estagio"}):
-            return False
-
     contracts = set(prefs.get("contracts") or [])
     if contracts and job.get("contract") and job["contract"] not in contracts:
         return False

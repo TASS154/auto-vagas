@@ -3,7 +3,7 @@ from threading import Lock, Thread
 
 from app import db
 from app.filters import apply_preferences
-from app.matcher import extract_profile, rank_jobs
+from app.matcher import extract_profile, job_type_queries, rank_jobs
 from app.preferences import normalize
 from app.sources import SOURCE_LABELS, SOURCES
 
@@ -40,6 +40,10 @@ def _run(search_id: int) -> None:
 
         prefs = normalize(db.get_preferences())
         queries = profile.get("search_queries") or ["analista"]
+        if prefs.get("job_type"):
+            db.update_search(search_id, message="Entendendo o tipo de vaga")
+            queries = job_type_queries(prefs["job_type"], profile) or queries
+            profile = {**profile, "search_queries": queries}
         location = prefs.get("location") or profile.get("location") or "Brasil"
         collected: list[dict] = []
 

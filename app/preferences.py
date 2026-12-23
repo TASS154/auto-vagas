@@ -1,12 +1,12 @@
 from typing import Any
 
 DEFAULT_PREFERENCES: dict[str, Any] = {
+    "job_type": "",
     "location": "",
     "workplaces": ["remoto", "hibrido", "presencial"],
     "start_time": "09:00",
     "end_time": "18:00",
     "hours_per_day": 8,
-    "seniority": "",
     "contracts": [],
     "min_salary": None,
     "include_keywords": "",
@@ -42,7 +42,7 @@ def normalize(raw: dict[str, Any] | None) -> dict[str, Any]:
     data["location"] = str(data.get("location") or "").strip()
     data["start_time"] = str(data.get("start_time") or "").strip()
     data["end_time"] = str(data.get("end_time") or "").strip()
-    data["seniority"] = str(data.get("seniority") or "").strip()
+    data["job_type"] = str(data.get("job_type") or "").strip()[:120]
     data["include_keywords"] = str(data.get("include_keywords") or "").strip()
     data["exclude_keywords"] = str(data.get("exclude_keywords") or "").strip()
     return data

@@ -17,12 +17,12 @@ from app.sources import SOURCE_LABELS
 
 
 class PreferencesIn(BaseModel):
+    job_type: str = ""
     location: str = ""
     workplaces: list[str] = ["remoto", "hibrido", "presencial"]
     start_time: str = "09:00"
     end_time: str = "18:00"
     hours_per_day: float | None = 8
-    seniority: str = ""
     contracts: list[str] = []
     min_salary: float | None = None
     include_keywords: str = ""

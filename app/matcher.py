@@ -72,6 +72,26 @@ Currículo:
     return data
 
 
+def job_type_queries(job_type: str, profile: dict[str, Any]) -> list[str]:
+    """Transforma o que a pessoa digitou em termos de busca para os sites de vagas."""
+    typed = [re.sub(r"\((?:a|as|o|os)\)", "", part, flags=re.I).strip() for part in re.split(r"[,;/]", job_type)]
+    typed = [part for part in typed if part]
+    if not typed or not configured():
+        return typed[:5]
+    prompt = f"""
+A pessoa procura vagas deste tipo no Brasil: {job_type!r}
+Devolva JSON {{"search_queries": [...]}} com 3 a 5 termos curtos de busca em português,
+bons para sites de vagas. Todos precisam ser desse tipo de vaga, incluindo nomes de cargo equivalentes.
+Comece pelo que a pessoa escreveu. Considere o nível da pessoa: {profile.get("seniority") or "não informado"}.
+"""
+    try:
+        data = generate_json(prompt)
+        queries = [str(q).strip() for q in data.get("search_queries") or [] if str(q).strip()]
+    except (GeminiError, ValueError, AttributeError):
+        queries = []
+    return (queries or typed)[:5]
+
+
 def local_score(profile: dict[str, Any], job: dict[str, Any]) -> int:
     profile_tokens = tokenize(
         " ".join(
@@ -94,9 +114,15 @@ def local_score(profile: dict[str, Any], job: dict[str, Any]) -> int:
 
 def rank_jobs(profile: dict[str, Any], jobs: list[dict[str, Any]], prefs: dict[str, Any] | None = None) -> list[dict[str, Any]]:
     prelim = []
+    job_type = (prefs or {}).get("job_type") or ""
+    scoring_profile = profile
+    if job_type:
+        # O tipo de vaga pedido pesa mais que o cargo do currículo na pré-seleção.
+        wanted = profile.get("search_queries") or [job_type]
+        scoring_profile = {"headline": job_type, "roles": wanted, "search_queries": wanted}
     for job in jobs:
         item = dict(job)
-        item["score"] = local_score(profile, job)
+        item["score"] = local_score(scoring_profile, job)
         item["reasons"] = ["Compatibilidade inicial por palavras-chave do currículo."]
         item["gaps"] = []
         prelim.append(item)
@@ -134,6 +160,8 @@ Você é um recrutador. Compare o perfil com as vagas e devolva JSON:
   ]
 }}
 Seja rigoroso. Score alto só quando a vaga combina de verdade com o currículo.
+Se as preferências trouxerem job_type, a pessoa quer esse tipo de vaga: isso vale mais que a área do
+currículo. Vaga de outro tipo recebe score baixo.
 Perfil:
 {safe_profile}
 
